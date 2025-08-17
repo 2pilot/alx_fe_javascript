@@ -1,12 +1,58 @@
-echo "<!DOCTYPE html>
-<html>
+cat > index.html << "EOF"
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>DOM Manipulation</title>
-  <script src='script.js' defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Quote Generator</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    #controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+    #quoteDisplay { margin: 1rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: .5rem; }
+    blockquote { margin: 0; font-size: 1.25rem; }
+    cite { display: block; margin-top: .5rem; opacity: .7; }
+    #addForm { display: grid; gap: .5rem; grid-template-columns: 1fr 200px auto; }
+    #addForm input { padding: .5rem; }
+    #status { margin-top: .75rem; font-size: .9rem; opacity: .8; }
+  </style>
 </head>
 <body>
   <h1>Dynamic Quote Generator</h1>
-  <p id='quote'></p>
-  <button onclick='generateQuote()'>New Quote</button>
+
+  <header>
+    <div id="controls">
+      <label for="categoryFilter">Filter:</label>
+      <select id="categoryFilter" onchange="filterQuotes()">
+        <option value="all">All Categories</option>
+        <!-- populated by JS -->
+      </select>
+
+      <button id="newQuote">Show New Quote</button>
+      <button onclick="exportToJson()">Export Quotes</button>
+      <label style="display:inline-block;">
+        <input type="file" id="importFile" accept=".json" onchange="importFromJsonFile(event)" style="display:none;">
+        <span style="border:1px solid #ccc;padding:.5rem;border-radius:.3rem;cursor:pointer;">Import JSON</span>
+      </label>
+      <button onclick="syncWithServer()">Sync Now</button>
+    </div>
+  </header>
+
+  <div id="quoteDisplay">
+    <blockquote id="quoteText">Click “Show New Quote” to begin.</blockquote>
+    <cite id="quoteMeta"></cite>
+  </div>
+
+  <div id="addForm">
+    <input id="newQuoteText" type="text" placeholder="Enter a new quote"/>
+    <input id="newQuoteCategory" type="text" placeholder="Enter quote category"/>
+    <button onclick="addQuote()">Add Quote</button>
+  </div>
+
+  <div id="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
-</html>" > index.html
+</html>
+EOF
+
